@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Animated Modal — Mission Control</title>
+
+  <!-- Link to the main CSS (glass + galaxy + particles styles) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Meta for nice preview when sending link or attaching to portfolio -->
+  <meta name="description" content="Creative animated modal with particles, galaxy background, glassmorphism, keyboard controls and sound. Perfect portfolio " />
+</head>
+<body>
+  <!-- Decorative particle layer (rendered via JS) -->
+  <div id="particle-wrap" aria-hidden="true"></div>
+
+  <!-- Main CTA -->
+  <button id="openModalBtn" class="glow-btn" aria-haspopup="dialog" aria-controls="modal">Launch Mission</button>
+
+  <!-- Overlay + Modal (dialog role for accessibility) -->
+  <div class="overlay" id="overlay" role="presentation">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="closeBtn" id="closeModal" aria-label="Close modal">&times;</button>
+
+      <h2 class="modal-title" id="modalTitle">🚀 Mission Control</h2>
+      <p class="lead">Enter your details to begin the launch sequence. Impress us — show your best skills!</p>
+
+      <!-- Form area -->
+      <form id="missionForm" autocomplete="off">
+        <input type="text" id="name" name="name" placeholder="Astronaut Name" required />
+        <input type="email" id="email" name="email" placeholder="Contact Email" required />
+        <button type="submit" class="launch-btn">Initiate Launch</button>
+      </form>
+
+      <!-- Hidden success message that will animate after submit -->
+      <div id="successBox" class="success-box" aria-hidden="true">
+        <h3>Launch Ready ✨</h3>
+        <p>Thanks! We received your launch request. We'll be in touch — mission accepted.</p>
+        <button id="closeAfterSuccess" class="launch-btn">Close</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Optional preloader / loading overlay -->
+  <div id="preloader" aria-hidden="true"></div>
+
+  <!-- Sound effects (browser will require user interaction before playing) -->
+  <audio id="openSound" src="sounds/open.mp3" preload="auto"></audio>
+  <audio id="closeSound" src="sounds/close.mp3" preload="auto"></audio>
+  <audio id="successSound" src="sounds/success.mp3" preload="auto"></audio>
+
+  <!-- Main JavaScript (particles, keyboard controls, animations) -->
+  <script src="script.js"></script>
+
+  <!-- No-JS fallback -->
+  <noscript>
+    <style>
+      .overlay, #particle-wrap { display: none; }
+      .glow-btn { box-shadow: none; }
+    </style>
+    <div style="padding:20px; background:#ffe; color:#111; text-align:center;">Enable JavaScript to see the full interactive demo.</div>
+  </noscript>
+</body>
+</html>
+

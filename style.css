@@ -1,0 +1,182 @@
+/* 🌌 GALAXY BACKGROUND */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1a1a2e, #0f0c29, #000);
+  color: white;
+  position: relative;
+}
+
+/* ✨ PARTICLE WRAPPER */
+#particle-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 🚀 GLOW BUTTON */
+.glow-btn {
+  padding: 15px 40px;
+  background: linear-gradient(45deg, #6a5acd, #48c6ef);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #6a5acd;
+  transition: 0.3s ease;
+  animation: pulse 2.5s infinite;
+}
+
+.glow-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 35px #48c6ef;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 10px #6a5acd; }
+  50% { box-shadow: 0 0 40px #48c6ef; }
+  100% { box-shadow: 0 0 10px #6a5acd; }
+}
+
+/* 🌫️ OVERLAY */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 🧊 GLASS MODAL */
+.modal {
+  width: 420px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px) saturate(150%);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255,255,255,0.3);
+  animation: zoomIn 0.4s ease;
+  position: relative;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ❌ CLOSE BUTTON */
+.closeBtn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #fff;
+  transition: 0.2s;
+}
+
+.closeBtn:hover { color: #ff6b6b; transform: scale(1.2); }
+
+/* TITLE */
+.modal-title {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.lead {
+  opacity: 0.9;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+/* INPUTS */
+.modal input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  background: rgba(255,255,255,0.25);
+  color: white;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.modal input:focus {
+  background: rgba(255,255,255,0.35);
+  transform: scale(1.03);
+}
+
+/* 🚀 LAUNCH BUTTON */
+.launch-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: linear-gradient(45deg, #00c9ff, #92fe9d);
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.launch-btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 25px #92fe9d;
+}
+
+/* 🌟 SUCCESS BOX */
+.success-box {
+  display: none;
+  padding: 20px;
+  margin-top: 15px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 12px;
+  animation: successPop 0.5s ease forwards;
+}
+
+@keyframes successPop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ⏳ PRELOADER */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 22px;
+  z-index: 1000;
+}
